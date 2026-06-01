@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Base - Mortal KMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col h-full z-10 hidden md:flex">
+        <div class="h-20 flex items-center px-6 border-b border-slate-100">
+            <div class="bg-blue-600 text-white p-2 rounded-lg mr-3 shadow-md"><i class="fa-solid fa-book-open"></i></div>
+            <div class="flex flex-col"><span class="text-lg font-extrabold text-slate-800 leading-tight">Mortal KMS</span><span class="text-[10px] text-slate-500 font-medium">IT Knowledge System</span></div>
+        </div>
+        <div class="flex-1 overflow-y-auto py-6 px-4">
+            <nav class="space-y-1">
+                <a href="index.html" class="sidebar-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="knowledge-base.html" class="sidebar-link active"><i class="fa-solid fa-book"></i> Knowledge Base</a>
+                <a href="sop.html" class="sidebar-link"><i class="fa-solid fa-file-contract"></i> SOP</a>
+                <a href="dokumen.html" class="sidebar-link"><i class="fa-regular fa-folder-open"></i> Dokumen</a>
+                <a href="faq.html" class="sidebar-link"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+            </nav>
+            <div class="mt-8 mb-3 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Komunitas & Sistem</div>
+            <nav class="space-y-1">
+                <a href="forum-diskusi.html" class="sidebar-link"><i class="fa-regular fa-comments"></i> Forum Diskusi</a>
+                <a href="report.html" class="sidebar-link"><i class="fa-solid fa-chart-simple"></i> Report</a>
+                <a href="profile.html" class="sidebar-link"><i class="fa-regular fa-user"></i> Profile Setting</a>
+            </nav>
+        </div>
+        <div class="p-4 mx-4 mb-6 bg-slate-50 border border-slate-200 rounded-xl text-center">
+            <p class="text-xs font-bold text-slate-700 mb-1">Butuh Bantuan?</p>
+            <p class="text-[10px] text-slate-500 mb-3">Hubungi tim IT Support jika ada kendala server.</p>
+            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 rounded-lg transition shadow-sm">Buat Tiket Diskusi</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col h-full relative">
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Knowledge Base Repositori</h2>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-4 rounded-lg transition shadow-sm"><i class="fa-solid fa-plus mr-1"></i> Artikel Baru</button>
+        </header>
+
+        <div class="flex-1 overflow-auto p-6 lg:p-8">
+            <div class="max-w-6xl mx-auto space-y-8">
+                
+                <!-- BAGIAN PENCARIAN (HERO SEARCH) -->
+                <div class="bg-gradient-to-r from-slate-900 to-blue-900 rounded-2xl p-8 lg:p-12 text-center relative overflow-hidden shadow-md">
+                    <h1 class="text-2xl lg:text-3xl font-extrabold text-white mb-3">Pusat Dokumentasi & Solusi Teknis</h1>
+                    <p class="text-blue-200 text-xs lg:text-sm mb-6 max-w-xl mx-auto">Cari dokumentasi sistem, log integrasi API, konfigurasi environment server, atau arsitektur code base.</p>
+                    <div class="relative max-w-xl mx-auto">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                        <!-- Input pencarian ditambahkan oninput untuk memanggil fungsi searchArticles() -->
+                        <input type="text" id="searchInput" oninput="searchArticles()" placeholder="Masukkan kata kunci (misal: Setup Kubernetes, RajaOngkir)..." class="w-full bg-white text-slate-800 border-none rounded-xl pl-12 pr-4 py-3.5 focus:outline-none focus:ring-4 focus:ring-blue-500/20 shadow-lg text-sm transition">
+                    </div>
+                </div>
+
+                <!-- PILIH BERDASARKAN KATEGORI -->
+                <div>
+                    <div class="flex justify-between items-end mb-4">
+                        <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider">Pilih Berdasarkan Kategori</h3>
+                        <button onclick="filterKategori('semua')" class="text-xs font-bold text-blue-600 hover:underline">Tampilkan Semua</button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        
+                        <!-- Kategori DevOps -->
+                        <div onclick="filterKategori('devops')" class="k-card flex flex-col justify-between group cursor-pointer hover:border-blue-300 transition-all">
+                            <div>
+                                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:bg-blue-600 group-hover:text-white transition-all"><i class="fa-solid fa-terminal"></i></div>
+                                <h4 class="font-extrabold text-slate-800 text-base mb-1 group-hover:text-blue-600 transition">DevOps & CI/CD Pipeline</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">Dokumentasi integrasi otomatis, Dockerfiles, konfigurasi Cluster Kubernetes, dan monitoring Grafana.</p>
+                            </div>
+                            <div class="text-xs font-bold text-blue-600 mt-6 flex items-center">32 Artikel Tersedia <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i></div>
+                        </div>
+
+                        <!-- Kategori Security -->
+                        <div onclick="filterKategori('security')" class="k-card flex flex-col justify-between group cursor-pointer hover:border-emerald-300 transition-all">
+                            <div>
+                                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:bg-emerald-600 group-hover:text-white transition-all"><i class="fa-solid fa-shield-halved"></i></div>
+                                <h4 class="font-extrabold text-slate-800 text-base mb-1 group-hover:text-emerald-600 transition">Cyber Security & Firewall</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">Konfigurasi FortiWeb, setup Virtual IP interfaces, SSL/TLS certificates, dan langkah mitigasi insiden.</p>
+                            </div>
+                            <div class="text-xs font-bold text-emerald-600 mt-6 flex items-center">15 Artikel Tersedia <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i></div>
+                        </div>
+
+                        <!-- Kategori Backend -->
+                        <div onclick="filterKategori('backend')" class="k-card flex flex-col justify-between group cursor-pointer hover:border-purple-300 transition-all">
+                            <div>
+                                <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-xl mb-4 group-hover:bg-purple-600 group-hover:text-white transition-all"><i class="fa-solid fa-code"></i></div>
+                                <h4 class="font-extrabold text-slate-800 text-base mb-1 group-hover:text-purple-600 transition">Backend API Integration</h4>
+                                <p class="text-xs text-slate-500 leading-relaxed">Standar arsitektur microservices, kelola kredensial pihak ketiga (seperti Komerce/RajaOngkir API).</p>
+                            </div>
+                            <div class="text-xs font-bold text-purple-600 mt-6 flex items-center">38 Artikel Tersedia <i class="fa-solid fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <hr class="border-slate-200 my-8">
+
+                <!-- DAFTAR ARTIKEL (Target Pencarian & Filter) -->
+                <div>
+                    <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-4">Daftar Artikel <span id="label-filter" class="text-blue-600 normal-case ml-2">(Semua Kategori)</span></h3>
+                    
+                    <div id="article-list" class="space-y-4">
+                        
+                        <!-- Artikel 1: DevOps -->
+                        <div class="article-item p-5 bg-white border border-slate-200 rounded-xl hover:shadow-md transition cursor-pointer group" data-category="devops">
+                            <h4 class="article-title font-extrabold text-slate-800 group-hover:text-blue-600 text-base transition">Setup Kubernetes Cluster untuk Production</h4>
+                            <p class="article-desc text-xs text-slate-500 mt-1 leading-relaxed">Langkah-langkah konfigurasi environment pod dan node menggunakan Kubeadm. Termasuk alokasi resource dan load balancer terpusat.</p>
+                            <div class="mt-3 flex items-center text-[10px] font-bold text-slate-400">
+                                <span class="bg-blue-50 text-blue-600 border border-blue-100 px-2 py-0.5 rounded mr-3">DevOps</span>
+                                <i class="fa-regular fa-clock mr-1"></i> 5 Menit Baca
+                            </div>
+                        </div>
+
+                        <!-- Artikel 2: Backend -->
+                        <div class="article-item p-5 bg-white border border-slate-200 rounded-xl hover:shadow-md transition cursor-pointer group" data-category="backend">
+                            <h4 class="article-title font-extrabold text-slate-800 group-hover:text-blue-600 text-base transition">Integrasi RajaOngkir API v1 (Komerce)</h4>
+                            <p class="article-desc text-xs text-slate-500 mt-1 leading-relaxed">Menggunakan base URL komerce yang benar (rajaongkir.komerce.id/api/v1) untuk cek ongkos kirim secara akurat di layanan backend kita.</p>
+                            <div class="mt-3 flex items-center text-[10px] font-bold text-slate-400">
+                                <span class="bg-purple-50 text-purple-600 border border-purple-100 px-2 py-0.5 rounded mr-3">Backend API</span>
+                                <i class="fa-regular fa-clock mr-1"></i> 8 Menit Baca
+                            </div>
+                        </div>
+
+                        <!-- Artikel 3: Security -->
+                        <div class="article-item p-5 bg-white border border-slate-200 rounded-xl hover:shadow-md transition cursor-pointer group" data-category="security">
+                            <h4 class="article-title font-extrabold text-slate-800 group-hover:text-blue-600 text-base transition">Routing Virtual IP (.200) di FortiWeb Interface</h4>
+                            <p class="article-desc text-xs text-slate-500 mt-1 leading-relaxed">Penjelasan teknis bahwa secondary IP tetap berada pada physical interface yang sama untuk menghindari bentrok MAC Address di switch level.</p>
+                            <div class="mt-3 flex items-center text-[10px] font-bold text-slate-400">
+                                <span class="bg-emerald-50 text-emerald-600 border border-emerald-100 px-2 py-0.5 rounded mr-3">Cyber Security</span>
+                                <i class="fa-regular fa-clock mr-1"></i> 12 Menit Baca
+                            </div>
+                        </div>
+
+                        <!-- Artikel 4: DevOps -->
+                        <div class="article-item p-5 bg-white border border-slate-200 rounded-xl hover:shadow-md transition cursor-pointer group" data-category="devops">
+                            <h4 class="article-title font-extrabold text-slate-800 group-hover:text-blue-600 text-base transition">Monitoring Server Menggunakan Stack Prometheus & Grafana</h4>
+                            <p class="article-desc text-xs text-slate-500 mt-1 leading-relaxed">Panduan instalasi agen node-exporter pada server Linux untuk memvisualisasikan CPU, RAM, dan I/O disk di dashboard Grafana.</p>
+                            <div class="mt-3 flex items-center text-[10px] font-bold text-slate-400">
+                                <span class="bg-blue-50 text-blue-600 border border-blue-100 px-2 py-0.5 rounded mr-3">DevOps</span>
+                                <i class="fa-regular fa-clock mr-1"></i> 10 Menit Baca
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Peringatan Jika Tidak Ditemukan -->
+                    <div id="no-result" class="hidden text-center py-10 bg-slate-50 rounded-xl border border-dashed border-slate-300 mt-4">
+                        <i class="fa-solid fa-magnifying-glass text-3xl text-slate-300 mb-3"></i>
+                        <h4 class="font-extrabold text-slate-700">Artikel tidak ditemukan</h4>
+                        <p class="text-xs text-slate-500 mt-1">Coba gunakan kata kunci lain atau pilih 'Tampilkan Semua'.</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- JAVASCRIPT UNTUK FUNGSI PENCARIAN DAN FILTER -->
+    <script>
+        function filterKategori(kategori) {
+            const items = document.querySelectorAll('.article-item');
+            const label = document.getElementById('label-filter');
+            const noResult = document.getElementById('no-result');
+            
+            // Mengosongkan form pencarian jika filter kategori diklik
+            document.getElementById('searchInput').value = '';
+
+            let found = false;
+
+            // Update Label Teks
+            if(kategori === 'semua') {
+                label.innerText = '(Semua Kategori)';
+            } else if (kategori === 'devops') {
+                label.innerText = '(Kategori: DevOps & CI/CD)';
+            } else if (kategori === 'security') {
+                label.innerText = '(Kategori: Cyber Security)';
+            } else if (kategori === 'backend') {
+                label.innerText = '(Kategori: Backend API)';
+            }
+
+            // Looping dan filter setiap item
+            items.forEach(item => {
+                if (kategori === 'semua' || item.getAttribute('data-category') === kategori) {
+                    item.style.display = 'block';
+                    found = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Sembunyikan atau tampilkan pesan "Tidak Ditemukan"
+            if(found) {
+                noResult.style.display = 'none';
+            } else {
+                noResult.style.display = 'block';
+            }
+        }
+
+        function searchArticles() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.article-item');
+            const noResult = document.getElementById('no-result');
+            const label = document.getElementById('label-filter');
+            
+            let found = false;
+
+            // Update Label Teks
+            if(input.trim() === '') {
+                label.innerText = '(Semua Kategori)';
+            } else {
+                label.innerText = `(Hasil pencarian: "${input}")`;
+            }
+
+            items.forEach(item => {
+                // Ambil teks dari Judul dan Deskripsi artikel
+                const title = item.querySelector('.article-title').innerText.toLowerCase();
+                const desc = item.querySelector('.article-desc').innerText.toLowerCase();
+
+                // Cek apakah input cocok dengan judul ATAU deskripsi
+                if (title.includes(input) || desc.includes(input)) {
+                    item.style.display = 'block';
+                    found = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Sembunyikan atau tampilkan pesan "Tidak Ditemukan"
+            if(found) {
+                noResult.style.display = 'none';
+            } else {
+                noResult.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

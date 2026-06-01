@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Mortal KMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR LENGKAP -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col h-full z-10 hidden md:flex">
+        <div class="h-20 flex items-center px-6 border-b border-slate-100">
+            <div class="bg-blue-600 text-white p-2 rounded-lg mr-3 shadow-md"><i class="fa-solid fa-book-open"></i></div>
+            <div class="flex flex-col"><span class="text-lg font-extrabold text-slate-800 leading-tight">Mortal KMS</span><span class="text-[10px] text-slate-500 font-medium">IT Knowledge System</span></div>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto py-6 px-4">
+            <nav class="space-y-1">
+                <a href="index.html" class="sidebar-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="knowledge-base.html" class="sidebar-link"><i class="fa-solid fa-book"></i> Knowledge Base</a>
+                <a href="sop.html" class="sidebar-link"><i class="fa-solid fa-file-contract"></i> SOP</a>
+                <a href="dokumen.html" class="sidebar-link"><i class="fa-regular fa-folder-open"></i> Dokumen</a>
+                <a href="faq.html" class="sidebar-link active"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+            </nav>
+            
+            <div class="mt-8 mb-3 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Komunitas & Sistem</div>
+            <nav class="space-y-1">
+                <a href="forum-diskusi.html" class="sidebar-link"><i class="fa-regular fa-comments"></i> Forum Diskusi</a>
+                <a href="report.html" class="sidebar-link"><i class="fa-solid fa-chart-simple"></i> Report</a>
+                <a href="profile.html" class="sidebar-link"><i class="fa-regular fa-user"></i> Profile Setting</a>
+            </nav>
+        </div>
+        
+        <div class="p-4 mx-4 mb-6 bg-slate-50 border border-slate-200 rounded-xl text-center">
+            <p class="text-xs font-bold text-slate-700 mb-1">Butuh Bantuan?</p>
+            <p class="text-[10px] text-slate-500 mb-3">Hubungi tim IT Support jika ada kendala server.</p>
+            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 rounded-lg transition shadow-sm">Buat Tiket Diskusi</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col h-full relative">
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Frequently Asked Questions</h2>
+        </header>
+
+        <div class="flex-1 overflow-auto p-6 lg:p-8">
+            <div class="max-w-3xl mx-auto space-y-6">
+                
+                <div class="text-center py-4">
+                    <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-800 mb-2">Penyelesaian Kendala Cepat</h1>
+                    <p class="text-xs text-slate-500">Kumpulan solusi instan untuk kendala teknis internal yang sering dijumpai tim.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="k-card">
+                        <h4 class="text-sm font-extrabold text-slate-800 mb-2 flex items-center"><i class="fa-solid fa-circle-info text-blue-500 mr-2 text-base"></i> Bagaimana prosedur pembaruan variabel environment lokal?</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed pl-6 border-l-2 border-slate-100">
+                            Ketika ada pembaruan kredensial, silakan unduh file `.env.example` terbaru di repositori Gitlab, perbarui isi value lokal, kemudian jalankan ulang container.
+                        </p>
+                    </div>
+
+                    <div class="k-card">
+                        <h4 class="text-sm font-extrabold text-slate-800 mb-2 flex items-center"><i class="fa-solid fa-circle-info text-blue-500 mr-2 text-base"></i> Mengapa IP secondary tidak terdeteksi pada Virtual IP?</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed pl-6 border-l-2 border-slate-100">
+                            Pastikan kembali subnet mask benar. Konfigurasi tersebut harus tetap berada di interface fisik yang sama agar aturan routing normal.
+                        </p>
+                    </div>
+
+                    <div class="k-card">
+                        <h4 class="text-sm font-extrabold text-slate-800 mb-2 flex items-center"><i class="fa-solid fa-circle-info text-blue-500 mr-2 text-base"></i> Bagaimana cara mengajukan revisi artikel di KMS?</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed pl-6 border-l-2 border-slate-100">
+                            Buka dokumen artikel, klik tombol "Ajukan Revisi" di panel kanan. Masukkan ringkasan, ajuan akan ditinjau sebelum dipublikasikan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-100 rounded-xl p-5 text-center">
+                    <p class="text-xs font-semibold text-slate-700 mb-3">Kendala kritis Anda belum tertera di atas?</p>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-5 rounded-lg transition shadow-sm"><i class="fa-solid fa-headset mr-1"></i> Buka Tiket IT Support</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

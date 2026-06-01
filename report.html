@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report - Mortal KMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen flex overflow-hidden">
+
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col h-full z-10 hidden md:flex">
+        <div class="h-20 flex items-center px-6 border-b border-slate-100">
+            <div class="bg-blue-600 text-white p-2 rounded-lg mr-3 shadow-sm"><i class="fa-solid fa-book-open"></i></div>
+            <div class="flex flex-col"><span class="text-lg font-extrabold text-slate-800 leading-tight">Mortal KMS</span><span class="text-[10px] text-slate-500 font-medium">IT Knowledge System</span></div>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto py-6 px-4">
+            <nav class="space-y-1">
+                <a href="index.html" class="sidebar-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="knowledge-base.html" class="sidebar-link"><i class="fa-solid fa-book"></i> Knowledge Base</a>
+                <a href="sop.html" class="sidebar-link"><i class="fa-solid fa-file-contract"></i> SOP</a>
+                <a href="dokumen.html" class="sidebar-link"><i class="fa-regular fa-folder-open"></i> Dokumen</a>
+                <a href="faq.html" class="sidebar-link"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+            </nav>
+            
+            <div class="mt-8 mb-3 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Komunitas & Sistem</div>
+            <nav class="space-y-1">
+                <a href="forum-diskusi.html" class="sidebar-link"><i class="fa-regular fa-comments"></i> Forum Diskusi</a>
+                <a href="report.html" class="sidebar-link active"><i class="fa-solid fa-chart-simple"></i> Report</a>
+                <a href="profile.html" class="sidebar-link"><i class="fa-regular fa-user"></i> Profile Setting</a>
+            </nav>
+        </div>
+        
+        <div class="p-4 mx-4 mb-6 bg-slate-50 border border-slate-200 rounded-xl text-center">
+            <p class="text-xs font-bold text-slate-700 mb-1">Butuh Bantuan?</p>
+            <p class="text-[10px] text-slate-500 mb-3">Hubungi tim IT Support jika ada kendala server.</p>
+            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 rounded-lg transition shadow-sm">Buat Tiket Diskusi</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full relative">
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Laporan & Analitik Sistem</h2>
+            <button class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold py-2 px-4 rounded-lg transition shadow-sm"><i class="fa-solid fa-file-export mr-1"></i> Export PDF / Excel</button>
+        </header>
+
+        <div class="flex-1 overflow-auto p-6 lg:p-8">
+            <div class="max-w-5xl mx-auto space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <div class="k-card shadow-sm">
+                        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Persentase Kategori Terbaca</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>DevOps & Infra</span><span>60%</span></div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-blue-600 h-full w-[60%]"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>Backend API</span><span>25%</span></div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-purple-500 h-full w-[25%]"></div></div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1"><span>IT Security</span><span>15%</span></div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full w-[15%]"></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="k-card md:col-span-2 shadow-sm">
+                        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Grafik Pertumbuhan Konten (6 Bulan Terakhir)</h4>
+                        <div class="flex items-end justify-between h-24 pt-2 px-4 border-b border-slate-200">
+                            <div class="w-8 bg-blue-100 hover:bg-blue-600 rounded-t h-[30%] transition-all cursor-pointer" title="Januari: 30 Artikel"></div>
+                            <div class="w-8 bg-blue-100 hover:bg-blue-600 rounded-t h-[45%] transition-all cursor-pointer" title="Februari: 45 Artikel"></div>
+                            <div class="w-8 bg-blue-100 hover:bg-blue-600 rounded-t h-[40%] transition-all cursor-pointer" title="Maret: 40 Artikel"></div>
+                            <div class="w-8 bg-blue-100 hover:bg-blue-600 rounded-t h-[65%] transition-all cursor-pointer" title="April: 65 Artikel"></div>
+                            <div class="w-8 bg-blue-100 hover:bg-blue-600 rounded-t h-[85%] transition-all cursor-pointer" title="Mei: 85 Artikel"></div>
+                            <div class="w-8 bg-blue-600 rounded-t h-[95%] transition-all cursor-pointer" title="Juni: 98 Artikel"></div>
+                        </div>
+                        <div class="flex justify-between px-4 text-[9px] font-bold text-slate-400 mt-2">
+                            <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>Mei</span><span>Juni (Aktif)</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="k-card p-0 overflow-hidden shadow-sm">
+                    <div class="p-5 border-b border-slate-100 bg-slate-50/50">
+                        <h3 class="font-extrabold text-slate-800 text-sm">Peringkat Kontributor Pengetahuan</h3>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Daftar anggota tim dengan sumbangsih artikel dokumentasi dan SOP terbanyak.</p>
+                    </div>
+                    <div class="divide-y divide-slate-100">
+                        
+                        <div class="px-5 py-3.5 flex items-center justify-between hover:bg-slate-50/50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xs font-bold text-slate-400 w-4">#1</span>
+                                <img src="https://ui-avatars.com/api/?name=Fikri&background=2563eb&color=fff" class="w-8 h-8 rounded-full border">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800">Fikri</h4>
+                                    <p class="text-[10px] text-slate-400">DevOps Engineer</p>
+                                </div>
+                            </div>
+                            <div class="text-right text-xs font-bold text-slate-700">42 Artikel <span class="block text-[10px] font-medium text-slate-400">1.4K total views</span></div>
+                        </div>
+
+                        <div class="px-5 py-3.5 flex items-center justify-between hover:bg-slate-50/50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xs font-bold text-slate-400 w-4">#2</span>
+                                <img src="https://ui-avatars.com/api/?name=Admin&background=f8fafc&color=475569" class="w-8 h-8 rounded-full border">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800">Admin System</h4>
+                                    <p class="text-[10px] text-slate-400">Core Administrator</p>
+                                </div>
+                            </div>
+                            <div class="text-right text-xs font-bold text-slate-700">28 Artikel <span class="block text-[10px] font-medium text-slate-400">920 views</span></div>
+                        </div>
+
+                        <div class="px-5 py-3.5 flex items-center justify-between hover:bg-slate-50/50 transition">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-xs font-bold text-slate-400 w-4">#3</span>
+                                <img src="https://ui-avatars.com/api/?name=Kenta&background=f43f5e&color=fff" class="w-8 h-8 rounded-full border">
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-800">Kenta</h4>
+                                    <p class="text-[10px] text-slate-400">Backend Specialist</p>
+                                </div>
+                            </div>
+                            <div class="text-right text-xs font-bold text-slate-700">15 Artikel <span class="block text-[10px] font-medium text-slate-400">540 views</span></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</body>
+</html>

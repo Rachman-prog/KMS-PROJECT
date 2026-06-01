@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Diskusi - Mortal KMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Animasi Pop-up Modal */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(-10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="h-screen flex overflow-hidden">
+
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col h-full z-10 hidden md:flex">
+        <div class="h-20 flex items-center px-6 border-b border-slate-100">
+            <div class="bg-blue-600 text-white p-2 rounded-lg mr-3 shadow-md"><i class="fa-solid fa-book-open"></i></div>
+            <div class="flex flex-col"><span class="text-lg font-extrabold text-slate-800 leading-tight">Mortal KMS</span><span class="text-[10px] text-slate-500 font-medium">IT Knowledge System</span></div>
+        </div>
+        <div class="flex-1 overflow-y-auto py-6 px-4">
+            <nav class="space-y-1">
+                <a href="index.html" class="sidebar-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="knowledge-base.html" class="sidebar-link"><i class="fa-solid fa-book"></i> Knowledge Base</a>
+                <a href="sop.html" class="sidebar-link"><i class="fa-solid fa-file-contract"></i> SOP</a>
+                <a href="dokumen.html" class="sidebar-link"><i class="fa-regular fa-folder-open"></i> Dokumen</a>
+                <a href="faq.html" class="sidebar-link"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+            </nav>
+            <div class="mt-8 mb-3 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Komunitas & Sistem</div>
+            <nav class="space-y-1">
+                <a href="forum-diskusi.html" class="sidebar-link active"><i class="fa-regular fa-comments"></i> Forum Diskusi</a>
+                <a href="report.html" class="sidebar-link"><i class="fa-solid fa-chart-simple"></i> Report</a>
+                <a href="profile.html" class="sidebar-link"><i class="fa-regular fa-user"></i> Profile Setting</a>
+            </nav>
+        </div>
+        <div class="p-4 mx-4 mb-6 bg-slate-50 border border-slate-200 rounded-xl text-center">
+            <p class="text-xs font-bold text-slate-700 mb-1">Butuh Bantuan?</p>
+            <p class="text-[10px] text-slate-500 mb-3">Hubungi tim IT Support jika ada kendala server.</p>
+            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 rounded-lg transition shadow-sm">Buat Tiket Diskusi</button>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full relative">
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Forum Diskusi Internal</h2>
+            <button onclick="openModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-4 rounded-lg transition shadow-sm flex items-center">
+                <i class="fa-solid fa-pen-to-square mr-2"></i> Buat Diskusi Baru
+            </button>
+        </header>
+
+        <div class="flex-1 overflow-auto p-6 lg:p-8">
+            <div class="max-w-5xl mx-auto space-y-6">
+                
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div class="flex flex-wrap gap-2 text-xs font-bold" id="filter-container">
+                        <button onclick="filterDiskusi('semua')" data-filter="semua" class="filter-btn bg-slate-900 text-white px-4 py-2 rounded-lg transition shadow-sm border border-transparent">Semua Topik</button>
+                        <button onclick="filterDiskusi('devops')" data-filter="devops" class="filter-btn bg-white border border-slate-200 text-slate-600 px-4 py-2 rounded-lg hover:bg-slate-50 transition shadow-sm">#devops</button>
+                        <button onclick="filterDiskusi('backend')" data-filter="backend" class="filter-btn bg-white border border-slate-200 text-slate-600 px-4 py-2 rounded-lg hover:bg-slate-50 transition shadow-sm">#backend</button>
+                        <button onclick="filterDiskusi('security')" data-filter="security" class="filter-btn bg-white border border-slate-200 text-slate-600 px-4 py-2 rounded-lg hover:bg-slate-50 transition shadow-sm">#security</button>
+                    </div>
+                    <input type="text" placeholder="Cari diskusi..." class="border border-slate-200 bg-white rounded-lg px-4 py-2 text-xs focus:ring-2 focus:ring-blue-500 outline-none w-64 shadow-sm">
+                </div>
+
+                <div class="space-y-4" id="diskusi-list">
+                    
+                    <div class="diskusi-item k-card p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group cursor-pointer" data-category="devops">
+                        <div class="flex items-start space-x-4">
+                            <img src="https://ui-avatars.com/api/?name=Kenta&background=f43f5e&color=fff" class="w-10 h-10 rounded-full border border-slate-200 shrink-0">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-800 group-hover:text-blue-600 transition">Error mounting volume runtime di Docker Compose production</h4>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed line-clamp-1">Izin akses (permission denied) muncul tiba-tiba setelah update patch kernel Linux kemarin malam...</p>
+                                <div class="flex items-center space-x-3 mt-2 text-[10px] font-semibold text-slate-400">
+                                    <span class="bg-blue-50 text-blue-600 px-2 py-0.5 rounded border border-blue-100">#devops</span>
+                                    <span>Oleh <b class="text-slate-600">Kenta</b></span>
+                                    <span>&bull; 2 jam yang lalu</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100 w-full sm:w-auto justify-end text-xs font-bold text-slate-400">
+                            <div class="text-center px-3"><span class="block text-slate-700 text-sm font-extrabold">14</span> Balasan</div>
+                            <div class="text-center px-3 border-l border-slate-100"><span class="block text-slate-700 text-sm font-extrabold">120</span> Dilihat</div>
+                        </div>
+                    </div>
+
+                    <div class="diskusi-item k-card p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group cursor-pointer" data-category="backend">
+                        <div class="flex items-start space-x-4">
+                            <img src="https://ui-avatars.com/api/?name=Fikri&background=2563eb&color=fff" class="w-10 h-10 rounded-full border border-slate-200 shrink-0">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-800 group-hover:text-blue-600 transition">Klarifikasi endpoint URL RajaOngkir API terbaru pada staging env</h4>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed line-clamp-1">Pastikan base URL yang dipakai mengarah ke domain komerce resmi agar status kiriman ter-update realtime...</p>
+                                <div class="flex items-center space-x-3 mt-2 text-[10px] font-semibold text-slate-400">
+                                    <span class="bg-purple-50 text-purple-600 px-2 py-0.5 rounded border border-purple-100">#backend</span>
+                                    <span>Oleh <b class="text-slate-600">Anda</b></span>
+                                    <span>&bull; 5 jam yang lalu</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100 w-full sm:w-auto justify-end text-xs font-bold text-slate-400">
+                            <div class="text-center px-3"><span class="block text-slate-700 text-sm font-extrabold">4</span> Balasan</div>
+                            <div class="text-center px-3 border-l border-slate-100"><span class="block text-slate-700 text-sm font-extrabold">85</span> Dilihat</div>
+                        </div>
+                    </div>
+
+                    <div class="diskusi-item k-card p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group cursor-pointer" data-category="security">
+                        <div class="flex items-start space-x-4">
+                            <img src="https://ui-avatars.com/api/?name=Admin&background=475569&color=fff" class="w-10 h-10 rounded-full border border-slate-200 shrink-0">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-800 group-hover:text-blue-600 transition">Aturan sertifikat SSL/TLS untuk Secondary IP Interface FortiWeb</h4>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed line-clamp-1">Diskusi mengenai penerapan Multi-Domain SSL pada sisa alokasi IP virtual di cluster firewall utama...</p>
+                                <div class="flex items-center space-x-3 mt-2 text-[10px] font-semibold text-slate-400">
+                                    <span class="bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded border border-emerald-100">#security</span>
+                                    <span>Oleh <b class="text-slate-600">Admin System</b></span>
+                                    <span>&bull; Kemarin</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100 w-full sm:w-auto justify-end text-xs font-bold text-slate-400">
+                            <div class="text-center px-3"><span class="block text-slate-700 text-sm font-extrabold">22</span> Balasan</div>
+                            <div class="text-center px-3 border-l border-slate-100"><span class="block text-slate-700 text-sm font-extrabold">340</span> Dilihat</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal-diskusi" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden m-4 modal-animate">
+            
+            <div class="flex justify-between items-center p-5 border-b border-slate-200 bg-slate-50/80">
+                <h3 class="font-extrabold text-slate-800 flex items-center"><i class="fa-solid fa-pen-to-square text-blue-600 mr-2"></i> Buat Diskusi Baru</h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-red-500 transition px-2"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            
+            <form onsubmit="submitDiskusi(event)" class="p-6 space-y-5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Judul Topik / Kendala</label>
+                    <input type="text" id="input-judul" required class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-sm bg-slate-50 focus:bg-white" placeholder="Tuliskan inti permasalahan atau pertanyaan...">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Tag Kategori</label>
+                    <select id="input-tag" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition shadow-sm bg-slate-50 focus:bg-white cursor-pointer appearance-none">
+                        <option value="devops">#devops (Infrastruktur, CI/CD, Docker)</option>
+                        <option value="backend">#backend (API, Database, Logic)</option>
+                        <option value="security">#security (Firewall, SSL, Akses)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Detail Pembahasan</label>
+                    <textarea id="input-isi" required rows="5" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-sm bg-slate-50 focus:bg-white resize-none" placeholder="Jelaskan detail kendala, log error yang didapat, atau hal yang ingin didiskusikan..."></textarea>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-4 border-t border-slate-100">
+                    <button type="button" onclick="closeModal()" class="border border-slate-200 text-slate-600 px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-slate-50 transition">Batalkan</button>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 transition flex items-center">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Posting Diskusi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. LOGIKA FILTER KATEGORI ---
+        function filterDiskusi(kategori) {
+            // A. Update tampilan tombol filter (Aktif vs Inaktif)
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === kategori) {
+                    // Jadikan tombol aktif (warna gelap)
+                    btn.className = "filter-btn bg-slate-900 text-white px-4 py-2 rounded-lg transition shadow-sm border border-transparent";
+                } else {
+                    // Jadikan tombol inaktif (warna putih border abu)
+                    btn.className = "filter-btn bg-white border border-slate-200 text-slate-600 px-4 py-2 rounded-lg hover:bg-slate-50 transition shadow-sm";
+                }
+            });
+
+            // B. Filter/Sembunyikan item diskusi di daftar
+            const items = document.querySelectorAll('.diskusi-item');
+            items.forEach(item => {
+                if (kategori === 'semua' || item.getAttribute('data-category') === kategori) {
+                    item.style.display = 'flex'; // Tampilkan
+                } else {
+                    item.style.display = 'none'; // Sembunyikan
+                }
+            });
+        }
+
+        // --- 2. LOGIKA MODAL POPUP ---
+        const modal = document.getElementById('modal-diskusi');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // Mencegah background scroll saat modal terbuka
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto'; // Kembalikan scroll
+            
+            // Bersihkan form setiap kali ditutup
+            document.getElementById('input-judul').value = '';
+            document.getElementById('input-isi').value = '';
+        }
+
+        // --- 3. LOGIKA TAMBAH DISKUSI (SIMULASI) ---
+        function submitDiskusi(event) {
+            event.preventDefault(); // Cegah reload halaman
+
+            // Ambil data dari form
+            const judul = document.getElementById('input-judul').value;
+            const tagValue = document.getElementById('input-tag').value;
+            const isi = document.getElementById('input-isi').value;
+            
+            // Penyesuaian warna badge tag
+            let tagColorClass = '';
+            if(tagValue === 'devops') tagColorClass = 'bg-blue-50 text-blue-600 border-blue-100';
+            else if(tagValue === 'backend') tagColorClass = 'bg-purple-50 text-purple-600 border-purple-100';
+            else if(tagValue === 'security') tagColorClass = 'bg-emerald-50 text-emerald-600 border-emerald-100';
+
+            // HTML Template untuk item diskusi baru
+            const newDiskusiHTML = `
+                <div class="diskusi-item k-card p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 group cursor-pointer border border-blue-200 bg-blue-50/20" data-category="${tagValue}">
+                    <div class="flex items-start space-x-4">
+                        <img src="https://ui-avatars.com/api/?name=Fikri&background=2563eb&color=fff" class="w-10 h-10 rounded-full border border-slate-200 shrink-0">
+                        <div>
+                            <h4 class="text-sm font-extrabold text-slate-800 group-hover:text-blue-600 transition">${judul}</h4>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed line-clamp-1">${isi}</p>
+                            <div class="flex items-center space-x-3 mt-2 text-[10px] font-semibold text-slate-400">
+                                <span class="${tagColorClass} px-2 py-0.5 rounded border">#${tagValue}</span>
+                                <span>Oleh <b class="text-slate-600">Anda</b></span>
+                                <span>&bull; Baru saja</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-100 w-full sm:w-auto justify-end text-xs font-bold text-slate-400">
+                        <div class="text-center px-3"><span class="block text-slate-700 text-sm font-extrabold">0</span> Balasan</div>
+                        <div class="text-center px-3 border-l border-slate-100"><span class="block text-slate-700 text-sm font-extrabold">1</span> Dilihat</div>
+                    </div>
+                </div>
+            `;
+
+            // Masukkan diskusi baru ke posisi paling atas di daftar
+            const diskusiList = document.getElementById('diskusi-list');
+            diskusiList.insertAdjacentHTML('afterbegin', newDiskusiHTML);
+
+            // Tutup modal
+            closeModal();
+            
+            // Kembalikan filter ke 'Semua Topik' agar post baru pasti terlihat
+            filterDiskusi('semua');
+        }
+    </script>
+</body>
+</html>

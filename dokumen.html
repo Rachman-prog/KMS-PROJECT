@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumen - Mortal KMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR LENGKAP -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col h-full z-10 hidden md:flex">
+        <div class="h-20 flex items-center px-6 border-b border-slate-100">
+            <div class="bg-blue-600 text-white p-2 rounded-lg mr-3 shadow-md"><i class="fa-solid fa-book-open"></i></div>
+            <div class="flex flex-col"><span class="text-lg font-extrabold text-slate-800 leading-tight">Mortal KMS</span><span class="text-[10px] text-slate-500 font-medium">IT Knowledge System</span></div>
+        </div>
+        
+        <div class="flex-1 overflow-y-auto py-6 px-4">
+            <nav class="space-y-1">
+                <a href="index.html" class="sidebar-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="knowledge-base.html" class="sidebar-link"><i class="fa-solid fa-book"></i> Knowledge Base</a>
+                <a href="sop.html" class="sidebar-link"><i class="fa-solid fa-file-contract"></i> SOP</a>
+                <a href="dokumen.html" class="sidebar-link active"><i class="fa-regular fa-folder-open"></i> Dokumen</a>
+                <a href="faq.html" class="sidebar-link"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+            </nav>
+            
+            <div class="mt-8 mb-3 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Komunitas & Sistem</div>
+            <nav class="space-y-1">
+                <a href="forum-diskusi.html" class="sidebar-link"><i class="fa-regular fa-comments"></i> Forum Diskusi</a>
+                <a href="report.html" class="sidebar-link"><i class="fa-solid fa-chart-simple"></i> Report</a>
+                <a href="profile.html" class="sidebar-link"><i class="fa-regular fa-user"></i> Profile Setting</a>
+            </nav>
+        </div>
+        
+        <div class="p-4 mx-4 mb-6 bg-slate-50 border border-slate-200 rounded-xl text-center">
+            <p class="text-xs font-bold text-slate-700 mb-1">Butuh Bantuan?</p>
+            <p class="text-[10px] text-slate-500 mb-3">Hubungi tim IT Support jika ada kendala server.</p>
+            <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 rounded-lg transition shadow-sm">Buat Tiket Diskusi</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col h-full relative">
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Manajemen Dokumen</h2>
+            <div class="flex space-x-3">
+                <button class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold py-2 px-4 rounded-lg transition"><i class="fa-solid fa-folder-plus mr-1"></i> Folder Baru</button>
+                <button class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold py-2 px-4 rounded-lg transition shadow-sm"><i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload File</button>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-auto p-6 lg:p-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                    <div class="relative w-full md:w-96 group">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 group-focus-within:text-blue-500 transition"></i>
+                        <input type="text" placeholder="Cari nama file, ekstensi, atau folder..." class="w-full bg-white text-sm border border-slate-200 rounded-xl pl-10 pr-4 py-2 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition shadow-sm">
+                    </div>
+                </div>
+
+                <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-4">Akses Cepat Direktori</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
+                    <div class="k-card p-4 flex flex-col justify-center cursor-pointer group hover:bg-slate-50/50">
+                        <div class="flex justify-between items-start mb-3">
+                            <i class="fa-solid fa-folder text-3xl text-amber-400 group-hover:text-amber-500 transition"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-800">Infrastruktur & Topologi</h4>
+                        <p class="text-[10px] font-medium text-slate-400 mt-0.5">12 File &bull; 145 MB</p>
+                    </div>
+                    <div class="k-card p-4 flex flex-col justify-center cursor-pointer group hover:bg-slate-50/50">
+                        <div class="flex justify-between items-start mb-3">
+                            <i class="fa-solid fa-folder text-3xl text-amber-400 group-hover:text-amber-500 transition"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-800">Laporan Audit Security</h4>
+                        <p class="text-[10px] font-medium text-slate-400 mt-0.5">24 File &bull; 320 MB</p>
+                    </div>
+                    <div class="k-card p-4 flex flex-col justify-center cursor-pointer group hover:bg-slate-50/50">
+                        <div class="flex justify-between items-start mb-3">
+                            <i class="fa-solid fa-folder text-3xl text-blue-500 group-hover:text-blue-600 transition"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-800">Project Komerce API</h4>
+                        <p class="text-[10px] font-medium text-slate-400 mt-0.5">Berbagi dengan Tim Dev</p>
+                    </div>
+                    <div class="k-card p-4 flex flex-col justify-center cursor-pointer group hover:bg-slate-50/50">
+                        <div class="flex justify-between items-start mb-3">
+                            <i class="fa-solid fa-folder text-3xl text-amber-400 group-hover:text-amber-500 transition"></i>
+                        </div>
+                        <h4 class="text-xs font-bold text-slate-800">Database Backup (Log)</h4>
+                        <p class="text-[10px] font-medium text-slate-400 mt-0.5">8 File &bull; 2.1 GB</p>
+                    </div>
+                </div>
+
+                <h3 class="text-sm font-extrabold text-slate-800 uppercase tracking-wider mb-4">File Terbaru Diunggah</h3>
+                <div class="k-card p-0 overflow-hidden shadow-sm">
+                    <div class="bg-slate-50/80 border-b border-slate-100 px-5 py-3 grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-6 md:col-span-5 text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Nama File</div>
+                        <div class="hidden md:block md:col-span-3 text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Diunggah Oleh</div>
+                        <div class="hidden md:block md:col-span-2 text-[10px] font-extrabold text-slate-500 uppercase tracking-wider">Ukuran</div>
+                    </div>
+                    <div class="divide-y divide-slate-100">
+                        <div class="px-5 py-3 grid grid-cols-12 gap-4 items-center hover:bg-slate-50/50 transition cursor-default group">
+                            <div class="col-span-6 md:col-span-5 flex items-center">
+                                <div class="w-8 h-8 rounded bg-red-50 flex items-center justify-center text-red-500 mr-3 shrink-0"><i class="fa-solid fa-file-pdf"></i></div>
+                                <div class="truncate">
+                                    <h4 class="text-xs font-bold text-slate-800 truncate group-hover:text-blue-600 transition cursor-pointer">Topologi_Jaringan_Server_v2.pdf</h4>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">Diunggah 2 jam lalu</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex md:col-span-3 items-center">
+                                <span class="text-[11px] font-semibold text-slate-600">Admin System</span>
+                            </div>
+                            <div class="hidden md:block md:col-span-2 text-[11px] font-semibold text-slate-500">2.4 MB</div>
+                        </div>
+                        <div class="px-5 py-3 grid grid-cols-12 gap-4 items-center hover:bg-slate-50/50 transition cursor-default group">
+                            <div class="col-span-6 md:col-span-5 flex items-center">
+                                <div class="w-8 h-8 rounded bg-emerald-50 flex items-center justify-center text-emerald-500 mr-3 shrink-0"><i class="fa-solid fa-file-excel"></i></div>
+                                <div class="truncate">
+                                    <h4 class="text-xs font-bold text-slate-800 truncate group-hover:text-blue-600 transition cursor-pointer">Audit_Server_Resources.xlsx</h4>
+                                    <p class="text-[10px] text-slate-400 mt-0.5">Diunggah kemarin</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:flex md:col-span-3 items-center">
+                                <span class="text-[11px] font-semibold text-slate-600">Fikri</span>
+                            </div>
+                            <div class="hidden md:block md:col-span-2 text-[11px] font-semibold text-slate-500">856 KB</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

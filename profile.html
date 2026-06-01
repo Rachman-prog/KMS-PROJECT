@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan Profil - Mortal KMS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS untuk Toggle Switch modern */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #2563eb;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #2563eb;
+        }
+        .toggle-checkbox {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3); /* Tambahan shadow agar toggle terlihat timbul 3D */
+        }
+
+        /* --- ANIMASI BARU KHUSUS NOTIFIKASI --- */
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(25px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .animate-list-item {
+            opacity: 0;
+            /* Animasi akan berjalan saat elemen ini ditampilkan (display: block) */
+            animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Delay bertingkat (stagger) agar munculnya satu per satu */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body class="h-screen flex overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col h-full z-10 hidden md:flex">
+        <div class="h-20 flex items-center px-6 border-b border-slate-100">
+            <div class="bg-blue-600 text-white p-2 rounded-lg mr-3 shadow-sm"><i class="fa-solid fa-book-open"></i></div>
+            <div class="flex flex-col"><span class="text-lg font-extrabold text-slate-800 leading-tight">Mortal KMS</span><span class="text-[10px] text-slate-500 font-medium">IT Knowledge System</span></div>
+        </div>
+        <div class="flex-1 overflow-y-auto py-6 px-4">
+            <nav class="space-y-1">
+                <a href="index.html" class="sidebar-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <a href="knowledge-base.html" class="sidebar-link"><i class="fa-solid fa-book"></i> Knowledge Base</a>
+                <a href="sop.html" class="sidebar-link"><i class="fa-solid fa-file-contract"></i> SOP</a>
+                <a href="dokumen.html" class="sidebar-link"><i class="fa-regular fa-folder-open"></i> Dokumen</a>
+                <a href="faq.html" class="sidebar-link"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+            </nav>
+            <div class="mt-8 mb-3 px-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Komunitas</div>
+            <nav class="space-y-1">
+                <a href="forum-diskusi.html" class="sidebar-link"><i class="fa-regular fa-comments"></i> Forum Diskusi</a>
+                <a href="report.html" class="sidebar-link"><i class="fa-solid fa-chart-simple"></i> Report</a>
+                <a href="profile.html" class="sidebar-link active"><i class="fa-regular fa-user"></i> Profile Setting</a>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col h-full relative">
+        <!-- HEADER -->
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 sticky top-0 z-10">
+            <h2 class="text-sm font-extrabold uppercase tracking-wider text-slate-700">Pengaturan Akun</h2>
+            <div class="text-xs text-slate-400 font-medium">Terakhir login: Hari ini, 09:15 WIB</div>
+        </header>
+
+        <!-- CONTENT AREA -->
+        <div class="flex-1 overflow-auto p-6 lg:p-8">
+            <div class="max-w-5xl mx-auto">
+                
+                <!-- Tab Menu Header -->
+                <div class="flex space-x-6 border-b border-slate-200 mb-6 text-sm font-bold">
+                    <button onclick="switchTab('identitas')" id="btn-identitas" class="tab-btn text-blue-600 border-b-2 border-blue-600 pb-3 transition-all outline-none">Detail Identitas</button>
+                    <button onclick="switchTab('keamanan')" id="btn-keamanan" class="tab-btn text-slate-400 border-b-2 border-transparent hover:text-slate-600 pb-3 transition-all outline-none">Keamanan & Password</button>
+                    <button onclick="switchTab('notifikasi')" id="btn-notifikasi" class="tab-btn text-slate-400 border-b-2 border-transparent hover:text-slate-600 pb-3 transition-all outline-none">Notifikasi</button>
+                </div>
+
+                <!-- Grid Utama -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    
+                    <!-- KOLOM KIRI (Statis) -->
+                    <div class="lg:col-span-4 space-y-6">
+                        <div class="k-card text-center relative overflow-hidden pt-8 shadow-sm">
+                            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+                            <div class="relative w-28 h-28 mx-auto mb-4 group cursor-pointer">
+                                <img src="https://ui-avatars.com/api/?name=Muhamad+Fikri+Rachman&background=2563eb&color=fff" class="w-full h-full rounded-full border-4 border-white shadow-md object-cover group-hover:opacity-80 transition">
+                                <div class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-200">
+                                    <i class="fa-solid fa-camera text-white text-lg"></i>
+                                </div>
+                            </div>
+                            <h3 class="font-extrabold text-slate-800 text-base leading-tight">Muhamad Fikri Rachman</h3>
+                            <p class="text-xs text-slate-500 mt-1">DevOps Engineer</p>
+                            
+                            <div class="mt-4 pt-4 border-t border-slate-100 flex justify-center gap-2">
+                                <span class="bg-blue-50 text-blue-600 text-[10px] font-bold px-2.5 py-1 rounded-md border border-blue-100">Internal Staff</span>
+                                <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2.5 py-1 rounded-md border border-slate-200">ID: 31230073</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KOLOM KANAN (Dinamis) -->
+                    <div class="lg:col-span-8 relative">
+                        
+                        <!-- TAB 1: DETAIL IDENTITAS (Sama seperti sebelumnya) -->
+                        <div id="tab-identitas" class="tab-content block animate-[fadeIn_0.3s_ease-in-out]">
+                            <!-- ... [Konten Form Identitas Tetap Sama] ... -->
+                            <div class="k-card p-6 shadow-sm">
+                                <h3 class="font-extrabold text-slate-800 text-sm mb-5 border-b border-slate-100 pb-3"><i class="fa-regular fa-id-card text-blue-600 mr-2"></i>Informasi Profil</h3>
+                                <form class="space-y-5" onsubmit="event.preventDefault(); alert('Profil diperbarui!');">
+                                    <div>
+                                        <label class="block text-slate-700 text-xs font-bold uppercase tracking-wider mb-2">Nama Lengkap</label>
+                                        <div class="relative">
+                                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><i class="fa-regular fa-user text-slate-400"></i></div>
+                                            <input type="text" value="Muhamad Fikri Rachman" class="w-full pl-11 pr-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/70 text-xs font-semibold text-slate-800">
+                                        </div>
+                                    </div>
+                                    <!-- Potong agar menghemat ruang, Anda bisa menggunakan form dari versi sebelumnya -->
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-slate-700 text-xs font-bold uppercase tracking-wider mb-2">Email Korporat</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><i class="fa-regular fa-envelope text-slate-400"></i></div>
+                                                <input type="email" value="fikri@mortalkms.com" class="w-full pl-11 pr-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/70 text-xs font-semibold text-slate-800">
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <label class="block text-slate-700 text-xs font-bold uppercase tracking-wider mb-2">Nomor Identitas</label>
+                                            <div class="relative">
+                                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><i class="fa-solid fa-fingerprint text-slate-400"></i></div>
+                                                <input type="text" value="31230073" disabled class="w-full pl-11 pr-4 py-2.5 border border-slate-200 rounded-xl bg-slate-100 text-xs font-semibold text-slate-500 cursor-not-allowed">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="flex justify-end pt-4 border-t border-slate-100">
+                                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 transition">Simpan Profil</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: KEAMANAN & PASSWORD (Sama seperti sebelumnya) -->
+                        <div id="tab-keamanan" class="tab-content hidden animate-[fadeIn_0.3s_ease-in-out] space-y-6">
+                            <div class="k-card p-6 shadow-sm">
+                                <h3 class="font-extrabold text-slate-800 text-sm mb-5 border-b border-slate-100 pb-3"><i class="fa-solid fa-shield-halved text-blue-600 mr-2"></i>Ubah Password Akun</h3>
+                                <form class="space-y-4" onsubmit="event.preventDefault(); alert('Password berhasil diubah!');">
+                                    <div>
+                                        <label class="block text-slate-700 text-xs font-bold uppercase tracking-wider mb-2">Password Saat Ini</label>
+                                        <input type="password" class="w-full px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 bg-slate-50/70 text-xs font-semibold" placeholder="Masukkan password lama">
+                                    </div>
+                                    <div class="flex justify-end pt-2">
+                                        <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-white px-5 py-2 rounded-xl text-xs font-bold transition">Update Password</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- ============================================== -->
+                        <!-- TAB 3: NOTIFIKASI (DENGAN ANIMASI KEREN) -->
+                        <!-- ============================================== -->
+                        <div id="tab-notifikasi" class="tab-content hidden">
+                            <div class="k-card p-6 shadow-sm">
+                                <h3 class="font-extrabold text-slate-800 text-sm mb-5 border-b border-slate-100 pb-3 flex items-center">
+                                    <div class="w-8 h-8 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mr-3 animate-pulse"><i class="fa-regular fa-bell"></i></div>
+                                    Preferensi Notifikasi Email
+                                </h3>
+                                
+                                <div class="space-y-3 pt-2">
+                                    
+                                    <!-- Opsi 1 (Animasi Delay 100ms, hover effect terangkat) -->
+                                    <div class="animate-list-item delay-100 border border-transparent hover:border-blue-100 hover:bg-blue-50/30 hover:shadow-md hover:-translate-y-1 flex items-start justify-between p-4 rounded-xl transition-all duration-300">
+                                        <div>
+                                            <h4 class="text-xs font-bold text-slate-800">SOP & Dokumen Baru</h4>
+                                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">Beritahu saya saat ada Standar Operasional baru yang dipublikasikan ke dalam sistem.</p>
+                                        </div>
+                                        <div class="relative inline-block w-10 shrink-0 align-middle select-none mt-1">
+                                            <input type="checkbox" checked class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-300 z-10 top-0 left-0 transition-all duration-300"/>
+                                            <label class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-300 cursor-pointer transition-all duration-300 shadow-inner"></label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Opsi 2 (Animasi Delay 200ms) -->
+                                    <div class="animate-list-item delay-200 border border-transparent hover:border-blue-100 hover:bg-blue-50/30 hover:shadow-md hover:-translate-y-1 flex items-start justify-between p-4 rounded-xl transition-all duration-300">
+                                        <div>
+                                            <h4 class="text-xs font-bold text-slate-800">Mention di Forum Diskusi</h4>
+                                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">Kirim email segera ketika seseorang menandai (mention) nama saya atau membalas thread saya.</p>
+                                        </div>
+                                        <div class="relative inline-block w-10 shrink-0 align-middle select-none mt-1">
+                                            <input type="checkbox" checked class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-300 z-10 top-0 left-0 transition-all duration-300"/>
+                                            <label class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-300 cursor-pointer transition-all duration-300 shadow-inner"></label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Opsi 3 (Animasi Delay 300ms) -->
+                                    <div class="animate-list-item delay-300 border border-transparent hover:border-red-100 hover:bg-red-50/30 hover:shadow-md hover:-translate-y-1 flex items-start justify-between p-4 rounded-xl transition-all duration-300">
+                                        <div>
+                                            <h4 class="text-xs font-bold text-slate-800">Peringatan Keamanan Kritis</h4>
+                                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">Notifikasi instan jika ada percobaan login yang gagal berulang kali ke akun ini.</p>
+                                        </div>
+                                        <div class="relative inline-block w-10 shrink-0 align-middle select-none mt-1">
+                                            <input type="checkbox" checked class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-300 z-10 top-0 left-0 transition-all duration-300"/>
+                                            <label class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-300 cursor-pointer transition-all duration-300 shadow-inner"></label>
+                                        </div>
+                                    </div>
+
+                                    <!-- Opsi 4 (Animasi Delay 400ms) -->
+                                    <div class="animate-list-item delay-400 border border-transparent hover:border-blue-100 hover:bg-blue-50/30 hover:shadow-md hover:-translate-y-1 flex items-start justify-between p-4 rounded-xl transition-all duration-300">
+                                        <div>
+                                            <h4 class="text-xs font-bold text-slate-800">Newsletter Mingguan KMS</h4>
+                                            <p class="text-[10px] text-slate-500 mt-1 leading-relaxed">Terima surel rangkuman artikel terpopuler dan pembaruan dari departemen IT setiap Jumat sore.</p>
+                                        </div>
+                                        <div class="relative inline-block w-10 shrink-0 align-middle select-none mt-1">
+                                            <input type="checkbox" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-slate-300 z-10 top-0 left-0 transition-all duration-300"/>
+                                            <label class="toggle-label block overflow-hidden h-5 rounded-full bg-slate-300 cursor-pointer transition-all duration-300 shadow-inner"></label>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- SCRIPT UNTUK PINDAH TAB -->
+    <script>
+        function switchTab(tabName) {
+            // 1. Sembunyikan semua konten Tab (Langkah ini akan me-reset animasi CSS)
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('block');
+                content.classList.add('hidden');
+            });
+
+            // 2. Reset warna semua Tombol Tab ke abu-abu
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('text-blue-600', 'border-blue-600');
+                btn.classList.add('text-slate-400', 'border-transparent');
+            });
+
+            // 3. Tampilkan Konten yang dipilih. (Mengubah dari hidden ke block akan memicu @keyframes dari awal)
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            document.getElementById('tab-' + tabName).classList.add('block');
+
+            // 4. Ubah warna Tombol Tab yang dipilih
+            const activeBtn = document.getElementById('btn-' + tabName);
+            activeBtn.classList.remove('text-slate-400', 'border-transparent');
+            activeBtn.classList.add('text-blue-600', 'border-blue-600');
+        }
+    </script>
+</body>
+</html>
